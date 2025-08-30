@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora Física</title>
+<link rel="stylesheet" href="style-calculadora.css">
+</head>
+<body>
+
+<h1 class="titulo-principal">Comparta su información para acceder a la calculadora</h1>
+
+<header>
+    <h2>Datos del usuario</h2>
+    <form id="formDatos">
+        <div class="campo">
+            <label for="nombre">Ingrese acá su nombre:</label>
+            <input type="text" id="nombre" required>
+        </div>
+        <div class="campo">
+            <label for="apellido">Ingrese acá su apellido:</label>
+            <input type="text" id="apellido" required>
+        </div>
+        <div class="campo">
+            <label for="correo">Ingrese su correo:</label>
+            <input type="email" id="correo" required>
+        </div>
+       
+        <button type="submit" class="btn">Acceder 🧮</button>
+         <div class="campo">
+            <label>Bienvenido:</label>
+            <input type="text" id="resultado" readonly>
+        </div>
+    </form>
+</header>
+
+<div class="calculadora" id="calculadora" style="display:none;">
+    <input type="text" id="pantalla" readonly placeholder="0">
+
+    <table>
+        <tr>
+            <td><button class="funcion" onclick="usarFuncion('√')">√</button></td>
+            <td><button class="funcion" onclick="usarFuncion('sin')">sin</button></td>
+            <td><button class="funcion" onclick="usarFuncion('cos')">cos</button></td>
+            <td><button class="funcion" onclick="usarFuncion('tan')">tan</button></td>
+        </tr>
+        <tr>
+            <td><button onclick="agregarNumero('7')">7</button></td>
+            <td><button onclick="agregarNumero('8')">8</button></td>
+            <td><button onclick="agregarNumero('9')">9</button></td>
+            <td><button class="operacion" onclick="agregarOperacion('/')">÷</button></td>
+        </tr>
+        <tr>
+            <td><button onclick="agregarNumero('4')">4</button></td>
+            <td><button onclick="agregarNumero('5')">5</button></td>
+            <td><button onclick="agregarNumero('6')">6</button></td>
+            <td><button class="operacion" onclick="agregarOperacion('*')">×</button></td>
+        </tr>
+        <tr>
+            <td><button onclick="agregarNumero('1')">1</button></td>
+            <td><button onclick="agregarNumero('2')">2</button></td>
+            <td><button onclick="agregarNumero('3')">3</button></td>
+            <td><button class="operacion" onclick="agregarOperacion('-')">−</button></td>
+        </tr>
+        <tr>
+            <td><button onclick="agregarNumero('0')">0</button></td>
+            <td><button onclick="agregarNumero('.')">.</button></td>
+            <td><button class="borrar" onclick="borrarPantalla()">C</button></td>
+            <td><button class="operacion" onclick="agregarOperacion('+')">+</button></td>
+        </tr>
+        <tr>
+            <td colspan="4"><button class="operacion" onclick="calcularResultado()">=</button></td>
+        </tr>
+    </table>
+</div>
+
+<script src="script-calculadora.js"></script>
+</body>
+</html>
